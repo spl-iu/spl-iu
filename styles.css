@@ -32,6 +32,7 @@ h1 em { color:var(--green); }
 .folder-panel,.drop-panel { min-width:0; padding:16px; border:1px solid var(--line); border-radius:12px; background:#fff; }
 .panel-title,.queue-heading { display:flex; align-items:center; justify-content:space-between; gap:8px; }
 .panel-title h3,.queue-heading h3 { margin:0; font-size:13px; font-weight:800; }
+.folder-actions { display:flex; justify-content:flex-end; margin-top:8px; }
 .folder-hint { margin:11px 0; color:var(--muted); font-size:11px; line-height:1.5; }
 .folder-tree { display:grid; gap:2px; max-height:430px; overflow:auto; }
 .folder-option,.destination-option { display:flex; align-items:center; gap:8px; width:100%; min-height:34px; padding:6px 8px; padding-left:calc(8px + var(--depth)*14px); border:0; border-radius:7px; color:#526158; background:transparent; text-align:left; font-size:12px; cursor:pointer; }
@@ -80,5 +81,7 @@ h1 em { color:var(--green); }
 .dialog-error { min-height:0; margin-top:8px; color:var(--red); font-size:11px; line-height:1.5; }
 .dialog-actions { display:flex; justify-content:flex-end; gap:8px; margin-top:15px; }
 .dialog-actions button { min-height:40px; }
-@media (max-width:700px) { .app-shell { width:calc(100% - 28px); } .workspace { padding:14px; } .workspace-grid { grid-template-columns:1fr; } .folder-tree { max-height:220px; } .workspace-head { align-items:flex-start; flex-direction:column; } .workspace-head .primary-button { width:100%; } .intro { padding-top:42px; } .local-badge { font-size:10px; } }
+.import-dialog { width:min(560px,calc(100% - 28px)); }
+.import-drop { min-height:220px; margin-top:14px; }
+@media (max-width:700px) { .app-shell { width:calc(100% - 28px); } .workspace { padding:14px; } .workspace-grid { grid-template-columns:1fr; } .folder-tree { max-height:220px; } .workspace-head { align-items:flex-start; flex-direction:column; } .workspace-head .primary-button { width:100%; } .intro { padding-top:42px; } .local-badge { font-size:10px; } .panel-title { align-items:flex-start; flex-direction:column; } }
 @media (prefers-reduced-motion:reduce) { *,*::before,*::after { scroll-behavior:auto!important; animation-duration:.01ms!important; transition-duration:.01ms!important; } }

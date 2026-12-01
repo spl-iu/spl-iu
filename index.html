@@ -23,28 +23,24 @@
 
     <section class="workspace" aria-label="Dateiablage">
       <div class="workspace-head">
-        <div>
-          <p class="section-label">Zielordner</p>
-          <h2 id="root-name">Noch kein Ordner ausgewählt</h2>
-        </div>
+        <div><p class="section-label">Zielordner</p><h2 id="root-name">Noch kein Ordner ausgewählt</h2></div>
         <button id="choose-folder" class="primary-button" type="button">Ordner auswählen</button>
       </div>
       <p id="support-message" class="support-message" role="status">Für direkten Dateizugriff wird ein aktueller Chromium-Browser und eine sichere Verbindung (HTTPS) benötigt. Du entscheidest, welchen Ordner die Anwendung verwenden darf.</p>
 
       <div class="workspace-grid">
         <aside class="folder-panel">
-          <div class="panel-title"><h3>Ordnerstruktur</h3><button id="new-folder" class="subtle-button" type="button" disabled>＋ Neuer Ordner</button></div>
+          <div class="panel-title"><h3>Ordnerstruktur</h3><button id="open-import" class="subtle-button" type="button">＋ Dateien hinzufügen</button></div>
+          <div class="folder-actions"><button id="new-folder" class="subtle-button" type="button" disabled>＋ Neuer Ordner</button></div>
           <p id="folder-hint" class="folder-hint">Wähle einen Ordner, um seine Unterordner anzuzeigen.</p>
           <div id="folder-tree" class="folder-tree" role="tree" aria-label="Zielordner"></div>
         </aside>
 
         <section class="drop-panel" aria-label="Dateien hinzufügen">
           <div id="drop-zone" class="drop-zone" tabindex="0" role="button" aria-label="Dateien hier ablegen oder Dateien auswählen">
-            <span class="drop-icon" aria-hidden="true">↓</span>
-            <h3>Dateien hier ablegen</h3>
+            <span class="drop-icon" aria-hidden="true">↓</span><h3>Dateien hier ablegen</h3>
             <p>Ziehe eine oder mehrere Dateien – auch Ordner – in dieses Feld.</p>
             <button id="browse-files" class="outline-button" type="button">Dateien auswählen</button>
-            <input id="file-picker" type="file" multiple hidden>
           </div>
           <div class="queue-heading"><h3>Warteschlange</h3><span id="queue-count" class="count-pill">0</span></div>
           <p id="queue-empty" class="queue-empty">Abgelegte Dateien erscheinen hier und warten auf ihre Zuordnung.</p>
@@ -54,8 +50,16 @@
       </div>
     </section>
 
-    <footer class="privacy-note"><span aria-hidden="true">⌂</span> Die Dateien werden nicht hochgeladen. Der Browser greift ausschließlich auf den Ordner zu, den du ausdrücklich auswählst.</footer>
+    <footer class="privacy-note"><span aria-hidden="true">⌂</span> Die Dateien werden nicht hochgeladen. Die Anwendung greift nur auf den ausgewählten Ordner zu.</footer>
   </main>
+
+  <input id="file-picker" type="file" multiple hidden>
+  <dialog id="import-dialog" class="assign-dialog import-dialog" aria-labelledby="import-title">
+    <div class="dialog-top"><div><p class="eyebrow">Dateien hinzufügen</p><h2 id="import-title">In die Ordnerstruktur aufnehmen</h2></div><button id="close-import" class="close-button" type="button" aria-label="Fenster schließen">×</button></div>
+    <p class="dialog-copy">Ziehe Dateien hier hinein oder wähle sie manuell aus. Nach der Auswahl schließt sich dieses Fenster und du kannst die Dateien einem Speicherort zuordnen.</p>
+    <div id="import-drop" class="drop-zone import-drop" tabindex="0" role="button" aria-label="Dateien hier ablegen oder manuell auswählen"><span class="drop-icon" aria-hidden="true">＋</span><h3>Dateien hier ablegen</h3><p>Mehrere Dateien auf einmal sind möglich.</p><button id="import-browse" class="outline-button" type="button">Dateien manuell auswählen</button></div>
+    <p id="import-status" class="app-status" role="status" aria-live="polite"></p>
+  </dialog>
 
   <dialog id="assign-dialog" class="assign-dialog" aria-labelledby="dialog-title">
     <form method="dialog" class="dialog-top"><div><p class="eyebrow">Dateien zuordnen</p><h2 id="dialog-title">Was möchtest du zuerst ablegen?</h2></div><button class="close-button" value="cancel" aria-label="Fenster schließen">×</button></form>
@@ -66,7 +70,6 @@
     <div id="dialog-error" class="dialog-error" role="alert"></div>
     <div class="dialog-actions"><button id="cancel-batch" class="outline-button" type="button">Abbrechen</button><button id="save-batch" class="primary-button" type="button" disabled>Ausgewählte ablegen</button></div>
   </dialog>
-
   <script src="script.js"></script>
 </body>
 </html>
