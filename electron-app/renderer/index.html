@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sortierplatz</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <div class="brand"><span class="brand-icon">↗</span><span>Sortierplatz</span></div>
+      <span class="local-badge"><span></span>Lokale Desktop-Ablage</span>
+    </header>
+
+    <section class="intro">
+      <p class="eyebrow">Deine Dateien, deine Ordnung</p>
+      <h1>Alles an seinen <em>Platz.</em></h1>
+      <p class="intro-copy">Wähle einen Zielordner. Dateien können per Drag-and-drop hinzugefügt und anschließend einzeln oder gesammelt verschoben werden.</p>
+    </section>
+
+    <section class="workspace">
+      <div class="workspace-head">
+        <div><p class="section-label">Zielordner</p><h2 id="root-name">Noch kein Ordner ausgewählt</h2></div>
+        <button id="choose-folder" class="primary-button" type="button">Ordner auswählen</button>
+      </div>
+
+      <div class="workspace-grid">
+        <aside class="folder-panel">
+          <div class="panel-title"><h3>Ordnerstruktur</h3><button id="new-folder" class="subtle-button" type="button" disabled>＋ Neuer Ordner</button></div>
+          <p id="folder-hint" class="folder-hint">Wähle einen Zielordner aus dem Windows-Explorer.</p>
+          <div id="folder-tree" class="folder-tree" role="tree"></div>
+        </aside>
+
+        <section class="drop-panel">
+          <div id="drop-zone" class="drop-zone" tabindex="0">
+            <span class="drop-icon">↓</span><h3>Dateien hier ablegen</h3>
+            <p>Mehrere Dateien oder Ordner können gleichzeitig abgelegt werden.</p>
+            <button id="browse-files" class="outline-button" type="button">Dateien auswählen</button>
+            <input id="file-picker" type="file" multiple hidden>
+          </div>
+          <div class="queue-heading"><h3>Warteschlange</h3><span id="queue-count" class="count-pill">0</span></div>
+          <p id="queue-empty" class="queue-empty">Abgelegte Dateien erscheinen hier.</p>
+          <ul id="queue-list" class="queue-list"></ul>
+          <p id="app-status" class="app-status" role="status"></p>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="import-dialog" class="dialog">
+    <div class="dialog-top"><div><p class="eyebrow">Dateien hinzufügen</p><h2>Dateien auswählen</h2></div><button id="close-import" class="close-button" type="button">×</button></div>
+    <div id="import-drop" class="drop-zone import-drop"><span class="drop-icon">＋</span><h3>Dateien hier ablegen</h3><p>oder wähle sie manuell aus.</p><button id="import-browse" class="outline-button" type="button">Auswahl öffnen</button></div>
+  </dialog>
+
+  <dialog id="assign-dialog" class="dialog">
+    <div class="dialog-top"><div><p class="eyebrow">Zuordnen</p><h2>Speicherort auswählen</h2></div><button id="close-assign" class="close-button" type="button">×</button></div>
+    <p id="batch-summary" class="dialog-copy"></p>
+    <label class="select-all"><input id="select-all" type="checkbox" checked> Alle auswählen</label>
+    <ul id="batch-list" class="batch-list"></ul>
+    <fieldset class="destination-picker"><legend>Zielordner</legend><div id="destination-list" class="destination-list"></div></fieldset>
+    <p id="dialog-error" class="dialog-error"></p>
+    <div class="dialog-actions"><button id="cancel-batch" class="outline-button" type="button">Abbrechen</button><button id="save-batch" class="primary-button" type="button" disabled>Speichern</button></div>
+  </dialog>
+
+  <script src="renderer.js"></script>
+</body>
+</html>
