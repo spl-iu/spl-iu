@@ -3,64 +3,70 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Prüfe Links und sieh lokale Dateiinformationen sicher ein.">
-  <title>Link Check — Herkunft &amp; Sicherheit</title>
+  <meta name="description" content="Ordne Dateien lokal per Drag-and-drop in ausgewählte Ordner ein.">
+  <meta name="theme-color" content="#f6f7f1">
+  <title>Sortierplatz — Dateien lokal ordnen</title>
   <link rel="stylesheet" href="styles.css">
-  <link rel="stylesheet" href="virenscan.css">
 </head>
 <body>
-  <main class="shell">
-    <nav class="nav" aria-label="Navigation">
-      <a class="brand" href="#" aria-label="Link Check Startseite"><span class="brand-mark" aria-hidden="true">✓</span><span>Link Check</span></a>
-      <a class="about" href="#hinweise">So funktioniert es</a>
-    </nav>
+  <main class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Sortierplatz Startseite"><span class="brand-icon" aria-hidden="true">↗</span><span>Sortierplatz</span></a>
+      <span class="local-badge"><span aria-hidden="true"></span> Nur auf diesem Gerät</span>
+    </header>
 
-    <section class="hero" aria-labelledby="title">
-      <div class="badge"><span></span> Sicherheit &amp; Transparenz</div>
-      <h1 id="title">Prüfe Links und <em>Dateien.</em></h1>
-      <p class="subtitle">Wähle eine Prüfung. Link-Checks erkennen einfache Warnsignale; der Datei-Check zeigt nur Informationen, die dein Browser sicher freigibt.</p>
+    <section class="intro" aria-labelledby="page-title">
+      <p class="eyebrow">Deine Dateien, deine Ordnung</p>
+      <h1 id="page-title">Alles an seinen <em>Platz.</em></h1>
+      <p class="intro-copy">Wähle einen Zielordner und ordne Dateien per Drag-and-drop in dessen Unterordner ein. Dateien werden direkt im Browser auf deinem Gerät verarbeitet.</p>
+    </section>
 
-      <div class="mode-switch" role="tablist" aria-label="Prüfart auswählen">
-        <button class="mode-tab active" id="link-tab" type="button" role="tab" aria-selected="true" aria-controls="link-panel">Link-Check</button>
-        <button class="mode-tab" id="file-tab" type="button" role="tab" aria-selected="false" aria-controls="file-panel">Datei-Check</button>
-      </div>
-
-      <section id="link-panel" class="mode-panel" role="tabpanel" aria-labelledby="link-tab">
-        <form id="check-form" class="check-card" novalidate>
-          <label for="url-input">Link eingeben</label>
-          <div class="input-row">
-            <input id="url-input" name="url" type="text" inputmode="url" autocomplete="url" placeholder="https://example.com" required>
-            <button type="submit">Link prüfen <span aria-hidden="true">→</span></button>
-          </div>
-          <p id="form-error" class="form-error" role="alert"></p>
-        </form>
-        <section id="result" class="result" aria-live="polite" hidden>
-          <div class="result-head"><div><p class="eyebrow">Prüfergebnis</p><h2 id="result-title">Sicherheitscheck</h2></div><div id="score" class="score">--</div></div>
-          <div id="checks" class="checks"></div>
-          <p id="result-domain" class="domain"></p>
-        </section>
-      </section>
-
-      <section id="file-panel" class="mode-panel" role="tabpanel" aria-labelledby="file-tab" hidden>
-        <div class="check-card file-card">
-          <label for="file-input">Dateien für lokale Metadatenübersicht auswählen</label>
-          <p class="file-intro">Du wählst die Dateien selbst aus. Sie werden nicht hochgeladen und ihr Inhalt wird von dieser Seite nicht gelesen.</p>
-          <input id="file-input" class="file-input" type="file" multiple>
-          <p id="file-status" class="file-status" aria-live="polite">Noch keine Dateien ausgewählt.</p>
-          <div id="file-results" class="file-results" aria-live="polite"></div>
-          <aside class="file-limits"><strong>Wichtige Grenze:</strong> Eine Website kann keine beliebigen Geräte, Konten oder Speicherorte durchsuchen. Dieser Prototyp führt keinen Virenscan durch. Dein Browser gibt keine vollständigen Dateipfade oder Herkunftsverläufe frei; „zuletzt geändert“ ist nur ein lokaler Zeitstempel und kein Herkunftsnachweis.</aside>
+    <section class="workspace" aria-label="Dateiablage">
+      <div class="workspace-head">
+        <div>
+          <p class="section-label">Zielordner</p>
+          <h2 id="root-name">Noch kein Ordner ausgewählt</h2>
         </div>
-      </section>
+        <button id="choose-folder" class="primary-button" type="button">Ordner auswählen</button>
+      </div>
+      <p id="support-message" class="support-message" role="status">Für direkten Dateizugriff wird ein aktueller Chromium-Browser und eine sichere Verbindung (HTTPS) benötigt. Du entscheidest, welchen Ordner die Anwendung verwenden darf.</p>
+
+      <div class="workspace-grid">
+        <aside class="folder-panel">
+          <div class="panel-title"><h3>Ordnerstruktur</h3><button id="new-folder" class="subtle-button" type="button" disabled>＋ Neuer Ordner</button></div>
+          <p id="folder-hint" class="folder-hint">Wähle einen Ordner, um seine Unterordner anzuzeigen.</p>
+          <div id="folder-tree" class="folder-tree" role="tree" aria-label="Zielordner"></div>
+        </aside>
+
+        <section class="drop-panel" aria-label="Dateien hinzufügen">
+          <div id="drop-zone" class="drop-zone" tabindex="0" role="button" aria-label="Dateien hier ablegen oder Dateien auswählen">
+            <span class="drop-icon" aria-hidden="true">↓</span>
+            <h3>Dateien hier ablegen</h3>
+            <p>Ziehe eine oder mehrere Dateien – auch Ordner – in dieses Feld.</p>
+            <button id="browse-files" class="outline-button" type="button">Dateien auswählen</button>
+            <input id="file-picker" type="file" multiple hidden>
+          </div>
+          <div class="queue-heading"><h3>Warteschlange</h3><span id="queue-count" class="count-pill">0</span></div>
+          <p id="queue-empty" class="queue-empty">Abgelegte Dateien erscheinen hier und warten auf ihre Zuordnung.</p>
+          <ul id="queue-list" class="queue-list" aria-label="Dateien in der Warteschlange"></ul>
+          <p id="app-status" class="app-status" role="status" aria-live="polite"></p>
+        </section>
+      </div>
     </section>
 
-    <section id="hinweise" class="info-grid" aria-label="Was wird geprüft?">
-      <article><span class="info-icon">01</span><h3>Link-Herkunft</h3><p>Hostname und einfache Adress-Warnsignale werden angezeigt. Eine Datenbankprüfung ist nicht enthalten.</p></article>
-      <article><span class="info-icon">02</span><h3>Datei-Metadaten</h3><p>Bei selbst ausgewählten Dateien zeigen wir Name, Typ, Größe und den vom System bereitgestellten Änderungszeitpunkt.</p></article>
-      <article><span class="info-icon">03</span><h3>Privatsphäre</h3><p>Dateien bleiben auf deinem Gerät. Es gibt keinen Upload und die Seite greift nicht auf andere Speicherorte zu.</p></article>
-    </section>
-
-    <footer><p>Diese Seite ist kein Antivirusprogramm. Sie kann weder Schadsoftware zuverlässig erkennen noch die Herkunft einer Datei verifizieren. Öffne unbekannte Dateien nicht.</p></footer>
+    <footer class="privacy-note"><span aria-hidden="true">⌂</span> Die Dateien werden nicht hochgeladen. Der Browser greift ausschließlich auf den Ordner zu, den du ausdrücklich auswählst.</footer>
   </main>
+
+  <dialog id="assign-dialog" class="assign-dialog" aria-labelledby="dialog-title">
+    <form method="dialog" class="dialog-top"><div><p class="eyebrow">Dateien zuordnen</p><h2 id="dialog-title">Was möchtest du zuerst ablegen?</h2></div><button class="close-button" value="cancel" aria-label="Fenster schließen">×</button></form>
+    <p id="batch-summary" class="dialog-copy"></p>
+    <div class="batch-toolbar"><label class="select-all"><input id="select-all" type="checkbox" checked> Alle auswählen</label><span id="selected-count"></span></div>
+    <ul id="batch-list" class="batch-list" aria-label="Dateien für diesen Ablagevorgang"></ul>
+    <fieldset class="destination-picker"><legend>Speicherort auswählen</legend><p id="destination-hint">Wähle einen Ordner aus der Struktur:</p><div id="destination-list" class="destination-list"></div></fieldset>
+    <div id="dialog-error" class="dialog-error" role="alert"></div>
+    <div class="dialog-actions"><button id="cancel-batch" class="outline-button" type="button">Abbrechen</button><button id="save-batch" class="primary-button" type="button" disabled>Ausgewählte ablegen</button></div>
+  </dialog>
+
   <script src="script.js"></script>
 </body>
 </html>
