@@ -3,68 +3,63 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Prüfe Links auf HTTPS, Domain-Herkunft und typische Sicherheitsrisiken.">
+  <meta name="description" content="Prüfe Links und sieh lokale Dateiinformationen sicher ein.">
   <title>Link Check — Herkunft &amp; Sicherheit</title>
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="virenscan.css">
 </head>
 <body>
   <main class="shell">
     <nav class="nav" aria-label="Navigation">
-      <a class="brand" href="#" aria-label="Link Check Startseite">
-        <span class="brand-mark" aria-hidden="true">✓</span>
-        <span>Link Check</span>
-      </a>
+      <a class="brand" href="#" aria-label="Link Check Startseite"><span class="brand-mark" aria-hidden="true">✓</span><span>Link Check</span></a>
       <a class="about" href="#hinweise">So funktioniert es</a>
     </nav>
 
     <section class="hero" aria-labelledby="title">
-      <div class="badge"><span></span> Sichere Link-Prüfung</div>
-      <h1 id="title">Ist dieser Link <em>vertrauenswürdig?</em></h1>
-      <p class="subtitle">Prüfe einen Link auf verschlüsselte Verbindung, Domaindetails und typische Warnsignale.</p>
+      <div class="badge"><span></span> Sicherheit &amp; Transparenz</div>
+      <h1 id="title">Prüfe Links und <em>Dateien.</em></h1>
+      <p class="subtitle">Wähle eine Prüfung. Link-Checks erkennen einfache Warnsignale; der Datei-Check zeigt nur Informationen, die dein Browser sicher freigibt.</p>
 
-      <form id="check-form" class="check-card" novalidate>
-        <label for="url-input">Link eingeben</label>
-        <div class="input-row">
-          <input id="url-input" name="url" type="text" inputmode="url" autocomplete="url" placeholder="https://example.com" required>
-          <button id="check-button" type="submit">Link prüfen <span aria-hidden="true">→</span></button>
-        </div>
-        <p id="form-error" class="form-error" role="alert"></p>
-      </form>
+      <div class="mode-switch" role="tablist" aria-label="Prüfart auswählen">
+        <button class="mode-tab active" id="link-tab" type="button" role="tab" aria-selected="true" aria-controls="link-panel">Link-Check</button>
+        <button class="mode-tab" id="file-tab" type="button" role="tab" aria-selected="false" aria-controls="file-panel">Datei-Check</button>
+      </div>
 
-      <section id="result" class="result" aria-live="polite" hidden>
-        <div class="result-head">
-          <div>
-            <p class="eyebrow">Prüfergebnis</p>
-            <h2 id="result-title">Sicherheitscheck</h2>
+      <section id="link-panel" class="mode-panel" role="tabpanel" aria-labelledby="link-tab">
+        <form id="check-form" class="check-card" novalidate>
+          <label for="url-input">Link eingeben</label>
+          <div class="input-row">
+            <input id="url-input" name="url" type="text" inputmode="url" autocomplete="url" placeholder="https://example.com" required>
+            <button type="submit">Link prüfen <span aria-hidden="true">→</span></button>
           </div>
-          <div id="score" class="score">--</div>
+          <p id="form-error" class="form-error" role="alert"></p>
+        </form>
+        <section id="result" class="result" aria-live="polite" hidden>
+          <div class="result-head"><div><p class="eyebrow">Prüfergebnis</p><h2 id="result-title">Sicherheitscheck</h2></div><div id="score" class="score">--</div></div>
+          <div id="checks" class="checks"></div>
+          <p id="result-domain" class="domain"></p>
+        </section>
+      </section>
+
+      <section id="file-panel" class="mode-panel" role="tabpanel" aria-labelledby="file-tab" hidden>
+        <div class="check-card file-card">
+          <label for="file-input">Dateien für lokale Metadatenübersicht auswählen</label>
+          <p class="file-intro">Du wählst die Dateien selbst aus. Sie werden nicht hochgeladen und ihr Inhalt wird von dieser Seite nicht gelesen.</p>
+          <input id="file-input" class="file-input" type="file" multiple>
+          <p id="file-status" class="file-status" aria-live="polite">Noch keine Dateien ausgewählt.</p>
+          <div id="file-results" class="file-results" aria-live="polite"></div>
+          <aside class="file-limits"><strong>Wichtige Grenze:</strong> Eine Website kann keine beliebigen Geräte, Konten oder Speicherorte durchsuchen. Dieser Prototyp führt keinen Virenscan durch. Dein Browser gibt keine vollständigen Dateipfade oder Herkunftsverläufe frei; „zuletzt geändert“ ist nur ein lokaler Zeitstempel und kein Herkunftsnachweis.</aside>
         </div>
-        <div id="checks" class="checks"></div>
-        <p id="result-domain" class="domain"></p>
       </section>
     </section>
 
     <section id="hinweise" class="info-grid" aria-label="Was wird geprüft?">
-      <article>
-        <span class="info-icon">01</span>
-        <h3>Herkunft prüfen</h3>
-        <p>Hostname und Domain werden sichtbar gemacht. Prüfe, ob der Name zur erwarteten Website passt.</p>
-      </article>
-      <article>
-        <span class="info-icon">02</span>
-        <h3>Verbindung erkennen</h3>
-        <p>HTTPS wird geprüft und eine unverschlüsselte Verbindung wird ausdrücklich als Risiko gekennzeichnet.</p>
-      </article>
-      <article>
-        <span class="info-icon">03</span>
-        <h3>Warnsignale finden</h3>
-        <p>Verdächtige Subdomains, IP-Adressen und einfache Muster für irreführende Domainnamen werden erkannt.</p>
-      </article>
+      <article><span class="info-icon">01</span><h3>Link-Herkunft</h3><p>Hostname und einfache Adress-Warnsignale werden angezeigt. Eine Datenbankprüfung ist nicht enthalten.</p></article>
+      <article><span class="info-icon">02</span><h3>Datei-Metadaten</h3><p>Bei selbst ausgewählten Dateien zeigen wir Name, Typ, Größe und den vom System bereitgestellten Änderungszeitpunkt.</p></article>
+      <article><span class="info-icon">03</span><h3>Privatsphäre</h3><p>Dateien bleiben auf deinem Gerät. Es gibt keinen Upload und die Seite greift nicht auf andere Speicherorte zu.</p></article>
     </section>
 
-    <footer>
-      <p>Die eingegebene URL wird von dieser Seite nicht gespeichert oder an einen Prüfdienst gesendet. Diese lokale Prüfung kann Schadsoftware- und Phishingdatenbanken nicht ersetzen.</p>
-    </footer>
+    <footer><p>Diese Seite ist kein Antivirusprogramm. Sie kann weder Schadsoftware zuverlässig erkennen noch die Herkunft einer Datei verifizieren. Öffne unbekannte Dateien nicht.</p></footer>
   </main>
   <script src="script.js"></script>
 </body>
